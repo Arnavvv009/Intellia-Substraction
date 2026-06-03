@@ -1,0 +1,30 @@
+// audioMap.js — maps "style::text" keys to local MP3 paths
+// Keys use straight apostrophes (U+0027) and Unicode ellipsis (U+2026) where present in MP3
+export const AUDIO_MAP = {
+  "thinking::Hmm\u2026 I wonder\u2026":                                                              "/assets/audio/hmm_i_wonder__thinking.mp3",
+  "question::Emma had 52 marbles and gave 27 away. How many does she have left?":                     "/assets/audio/emma_had_52_marbles_and_gave_27_away_how_many_does_she_have__question.mp3",
+  "thinking::What if there aren't enough ones to subtract from?":                                     "/assets/audio/what_if_there_aren_t_enough_ones_to_subtract_from__thinking.mp3",
+  "emphasis::We might need to break a ten!":                                                          "/assets/audio/we_might_need_to_break_a_ten__emphasis.mp3",
+  "statement::Emma had 52 marbles arranged neatly: 5 tens and 2 ones.":                              "/assets/audio/emma_had_52_marbles_arranged_neatly_5_tens_and_2_ones__statement.mp3",
+  "statement::Her friend Mei asked for 27 marbles. Something tricky was about to happen!":           "/assets/audio/her_friend_mei_asked_for_27_marbles_something_tricky_was_abo_statement.mp3",
+  "encouragement::Let's write it out using Tens and Ones!":                                          "/assets/audio/let_s_write_it_out_using_tens_and_ones__encouragement.mp3",
+  "statement::Emma looked at the Ones column: 2 ones take away 7 ones?":                             "/assets/audio/emma_looked_at_the_ones_column_2_ones_take_away_7_ones__statement.mp3",
+  "emphasis::That is impossible! She needed more ones.":                                             "/assets/audio/that_s_impossible_she_needed_more_ones__emphasis.mp3",
+  "encouragement::When ones aren't enough, we borrow a ten from next door!":                         "/assets/audio/when_ones_aren_t_enough_we_borrow_a_ten_from_next_door__encouragement.mp3",
+  "statement::Emma opened one bundle of ten marbles.":                                               "/assets/audio/emma_opened_one_bundle_of_ten_marbles__statement.mp3",
+  "statement::Now the tens column had 4 tens. And the ones column had 12 ones!":                     "/assets/audio/now_the_tens_column_had_4_tens_and_the_ones_column_had_12_on_statement.mp3",
+  "celebration::12 minus 7 equals 5. The ones problem is solved!":                                   "/assets/audio/12_minus_7_equals_5_the_ones_problem_is_solved__celebration.mp3",
+  "statement::Now for the tens: 4 tens minus 2 tens equals 2 tens.":                                 "/assets/audio/now_for_the_tens_4_tens_minus_2_tens_equals_2_tens__statement.mp3",
+  "celebration::2 tens and 5 ones equals 25! 52 minus 27 equals 25.":                               "/assets/audio/2_tens_and_5_ones_equals_25_52_minus_27_equals_25__celebration.mp3",
+  "celebration::You've learned subtraction with regrouping! Time to try it yourself!":               "/assets/audio/you_ve_learned_subtraction_with_regrouping_time_to_try_it_yo_celebration.mp3",
+  "instruction::Click on a ten-rod to break it into 10 ones.":                                      "/assets/audio/click_on_a_ten_rod_to_break_it_into_10_ones__instruction.mp3",
+  "thinking::What happens when you break a ten?":                                                    "/assets/audio/what_happens_when_you_break_a_ten__thinking.mp3",
+  "instruction::Watch how we borrow a ten to make subtraction possible.":                            "/assets/audio/watch_how_we_borrow_a_ten_to_make_subtraction_possible__instruction.mp3",
+  "encouragement::The tens digit gets smaller by one, and the ones get bigger by ten!":              "/assets/audio/the_tens_digit_gets_smaller_by_one_and_the_ones_get_bigger_b_encouragement.mp3",
+  "celebration::Correct!":                                                                           "/assets/audio/correct__celebration.mp3",
+  "encouragement::Not quite! Let's look again.":                                                     "/assets/audio/not_quite_let_s_look_again__encouragement.mp3",
+  "celebration::Amazing work today!":                                                                "/assets/audio/amazing_work_today__celebration.mp3",
+  "statement::You learned that when the ones digit is too small, we break a ten into 10 ones.":     "/assets/audio/you_learned_that_when_the_ones_digit_is_too_small_we_break_a_statement.mp3",
+  "statement::After borrowing, the tens digit decreases by 1 and the ones digit increases by 10.":  "/assets/audio/after_borrowing_the_tens_digit_decreases_by_1_and_the_ones_d_statement.mp3",
+  "celebration::You can always check your answer by adding the result back! Well done!":             "/assets/audio/you_can_always_check_your_answer_by_adding_the_result_back_w_celebration.mp3"
+};
