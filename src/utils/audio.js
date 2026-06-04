@@ -73,7 +73,13 @@ async function playSingle(text, style, queueId) {
 
   return new Promise((resolve) => {
     // Create new audio element
-    const audio = new Audio(url);
+    const fullUrl = new URL(
+  url.replace(/^\//, ''),
+  window.location.origin + import.meta.env.BASE_URL
+).href;
+
+const audio = new Audio(fullUrl);
+console.log('[audio] URL:', fullUrl);
     _currentAudio = audio;
 
     // Cleanup function

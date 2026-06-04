@@ -41,7 +41,7 @@ function appReducer(state, action) {
           : [...state.completedPhases, action.phase],
       };
     case 'WORLD_COMPLETE': {
-      const { worldId, correctCount, starsEarned } = action;
+      const { worldId, correctCount, starsEarned, totalAnswered } = action;
       const key  = `world${worldId}`;
       const next = `world${worldId + 1}`;
       const prev = state.worldProgress[key];
@@ -50,6 +50,8 @@ function appReducer(state, action) {
       return {
         ...state,
         totalStars: state.totalStars + starsEarned,
+        questionsAnswered: state.questionsAnswered + (totalAnswered ?? 0),
+        correctTotal: state.correctTotal + (correctCount ?? 0),
         worldProgress: {
           ...state.worldProgress,
           [key]: { ...prev, cleared: true, bestScore: Math.max(correctCount, prev.bestScore ?? 0) },
@@ -99,8 +101,8 @@ export default function App() {
     window.intellia?.track?.('phase_completed', { phase });
   };
 
-  const handleWorldComplete = (worldId, correctCount, starsEarned) => {
-    dispatch({ type: 'WORLD_COMPLETE', worldId, correctCount, starsEarned });
+  const handleWorldComplete = (worldId, correctCount, starsEarned, totalAnswered) => {
+    dispatch({ type: 'WORLD_COMPLETE', worldId, correctCount, starsEarned, totalAnswered });
   };
 
   const handleHome = () => {
@@ -128,8 +130,31 @@ export default function App() {
       {/* Scrollable phase content */}
       <div className="phase-content" style={{ position: 'relative', zIndex: 10 }}>
         <Suspense fallback={
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', color: 'rgba(255,255,255,0.5)' }}>
-            Loading…
+          <div style={{
+            display: 'flex', flexDirection: 'column',
+            alignItems: 'center', justifyContent: 'center',
+            height: '100vh', gap: 16, position: 'relative', zIndex: 10,
+          }}>
+            {/* Spinning fox */}
+            <div style={{
+              width: 64, height: 64, borderRadius: '50%',
+              background: '#f5b800',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              fontSize: 32,
+              animation: 'spinLoader 1s linear infinite',
+            }}>🦊</div>
+            <p style={{
+              fontFamily: 'Nunito, sans-serif', fontWeight: 800,
+              fontSize: '1rem', color: 'rgba(255,255,255,0.6)',
+              letterSpacing: 1,
+            }}>Loading…</p>
+            <style>{`
+              @keyframes spinLoader {
+                0%   { transform: scale(1);    box-shadow: 0 0 0 0 rgba(249,115,22,0.4); }
+                50%  { transform: scale(1.1);  box-shadow: 0 0 0 12px rgba(249,115,22,0); }
+                100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(249,115,22,0); }
+              }
+            `}</style>
           </div>
         }>
           <Routes>

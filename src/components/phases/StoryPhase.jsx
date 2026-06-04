@@ -17,7 +17,7 @@ function Slide({ slide, onNext, onBack, isFirst, isLast, slideIdx }) {
     }}>
       {/* Progress bar */}
       <div style={{ height: 6, background: 'rgba(255,255,255,0.1)', borderRadius: 3, flexShrink: 0 }}>
-        <div style={{ height: '100%', width: `${pct}%`, background: 'linear-gradient(90deg,#fbbf24,#f97316)', borderRadius: 3, transition: 'width .4s' }} />
+        <div style={{ height: '100%', width: `${pct}%`, background: '#f5b800', borderRadius: 3, transition: 'width .4s' }} />
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
@@ -28,17 +28,26 @@ function Slide({ slide, onNext, onBack, isFirst, isLast, slideIdx }) {
 
       {/* Card */}
       <div style={{
-        background: 'rgba(30,13,74,0.88)', border: '1px solid rgba(255,255,255,0.12)',
+        background: 'rgba(36,26,90,0.92)', border: '1px solid rgba(168,130,255,0.2)',
         borderRadius: 24, padding: '24px 28px', flex: 1, display: 'flex', flexDirection: 'column', gap: 16, overflow: 'hidden',
       }}>
-        {/* Illustration */}
+        {/* Illustration — actual story image */}
         <div style={{
-          borderRadius: 16, flex: '0 0 180px',
-          background: 'linear-gradient(135deg,rgba(168,85,247,0.25),rgba(59,130,246,0.25))',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 92, border: '1px solid rgba(255,255,255,0.08)',
+          borderRadius: 16, flex: '0 0 220px', overflow: 'hidden',
+          border: '1px solid rgba(255,255,255,0.08)', flexShrink: 0,
         }}>
-          {slide.emoji}
+          <img
+            src={`${import.meta.env.BASE_URL}assets/images/story-slide-${slideIdx + 1}.png`}
+            alt={slide.title}
+            onError={e => { e.target.style.display = 'none'; }}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: 'center center',
+              display: 'block',
+            }}
+          />
         </div>
 
         <h2 style={{ fontFamily: 'Nunito, sans-serif', fontWeight: 900, fontSize: '1.38rem', color: '#fbbf24', flexShrink: 0 }}>
@@ -48,7 +57,7 @@ function Slide({ slide, onNext, onBack, isFirst, isLast, slideIdx }) {
           {slide.text}
         </p>
         <div style={{
-          background: 'rgba(30,13,74,0.7)', border: '1px solid rgba(251,191,36,0.25)',
+          background: 'rgba(36,26,90,0.75)', border: '1px solid rgba(251,191,36,0.25)',
           borderRadius: 14, padding: '13px 18px', textAlign: 'center',
           fontFamily: 'Nunito, sans-serif', fontWeight: 800, color: '#fbbf24', fontSize: '1.05rem', flexShrink: 0,
         }}>
@@ -59,7 +68,7 @@ function Slide({ slide, onNext, onBack, isFirst, isLast, slideIdx }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0 }}>
           <div style={{
             width: 44, height: 44, borderRadius: '50%', flexShrink: 0,
-            background: 'linear-gradient(135deg,#f59e0b,#f97316)',
+            background: '#f5b800',
             display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24,
           }}>🦊</div>
           <div style={{
@@ -81,7 +90,7 @@ function Slide({ slide, onNext, onBack, isFirst, isLast, slideIdx }) {
         }}>← Back</button>
 
         <button onClick={onNext} style={{
-          background: isLast ? 'linear-gradient(135deg,#f59e0b,#f97316)' : 'rgba(255,255,255,0.08)',
+          background: isLast ? '#f5b800' : 'rgba(255,255,255,0.08)',
           color: isLast ? '#1a0b3d' : '#fff', fontWeight: 800, fontFamily: 'Nunito, sans-serif',
           border: isLast ? 'none' : '1px solid rgba(255,255,255,0.18)',
           borderRadius: 14, padding: '13px 28px', fontSize: '1rem', cursor: 'pointer', minHeight: 48,

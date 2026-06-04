@@ -38,7 +38,7 @@ function FillInput({ fillInput, onNumpad }) {
           <button key={k} onClick={() => onNumpad(String(k))}
             style={{
               padding: '12px', borderRadius: 10,
-              background: 'rgba(255,255,255,0.09)', border: '1px solid rgba(255,255,255,0.15)',
+              background: 'rgba(255,255,255,0.09)', border: '1px solid rgba(168,130,255,0.2)',
               fontFamily: 'Nunito,sans-serif', fontWeight: 800, fontSize: '1.1rem',
               color: k === '⌫' ? '#ef4444' : '#fff', cursor: 'pointer', minHeight: 44,
             }}>{k}</button>
@@ -67,7 +67,7 @@ export default function QuestionCard({ question, fillInput, onPick, onNumpad, on
   if (!question) return null;
   return (
     <div style={{
-      background: 'rgba(30,13,74,0.88)', border: '1px solid rgba(255,255,255,0.13)',
+      background: 'rgba(36,26,90,0.92)', border: '1px solid rgba(168,130,255,0.2)',
       borderRadius: 18, padding: '20px 22px', flex: 1,
       display: 'flex', flexDirection: 'column', gap: 14,
     }}>

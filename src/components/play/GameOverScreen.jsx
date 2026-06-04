@@ -13,7 +13,7 @@ export default function GameOverScreen({ correctCount, questionsAnswered, onRetr
         You got {correctCount} out of {questionsAnswered} — keep practising!
       </p>
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
-        <button onClick={onRetry} style={{ background: 'linear-gradient(135deg,#f59e0b,#f97316)', color: '#1a0b3d', fontWeight: 800, fontFamily: 'Nunito,sans-serif', border: 'none', borderRadius: 12, padding: '12px 28px', cursor: 'pointer', minHeight: 44 }}>🔄 Try Again</button>
+        <button onClick={onRetry} style={{ background: '#f5b800', color: '#1a0b3d', fontWeight: 800, fontFamily: 'Nunito,sans-serif', border: 'none', borderRadius: 12, padding: '12px 28px', cursor: 'pointer', minHeight: 44 }}>🔄 Try Again</button>
         <button onClick={onWorldSelect} style={{ background: 'rgba(255,255,255,0.08)', color: '#fff', fontWeight: 700, fontFamily: 'Nunito,sans-serif', border: '1px solid rgba(255,255,255,0.18)', borderRadius: 12, padding: '12px 28px', cursor: 'pointer', minHeight: 44 }}>World Select</button>
       </div>
     </div>

@@ -31,7 +31,7 @@ export default function ReflectPhase({ totalStars, questionsAnswered, worldsClea
     }}>
       {/* Mascot */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'linear-gradient(135deg,#f59e0b,#f97316)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, flexShrink: 0 }}>🦊</div>
+        <div style={{ width: 44, height: 44, borderRadius: '50%', background: '#f5b800', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, flexShrink: 0 }}>🦊</div>
         <div style={{ background: 'rgba(255,255,255,0.96)', color: '#1a0b3d', borderRadius: '14px 14px 14px 4px', padding: '8px 14px', fontSize: 13, fontWeight: 600, fontFamily: 'Nunito, sans-serif' }}>
           Amazing work today! You're a subtraction star! 🌟
         </div>
@@ -60,7 +60,7 @@ export default function ReflectPhase({ totalStars, questionsAnswered, worldsClea
         <p style={{ fontFamily: 'Nunito,sans-serif', fontWeight: 800, color: '#fbbf24', fontSize: '0.9rem', marginBottom: 8 }}>I learned that…</p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
           {LEARNED.map((text, i) => (
-            <div key={i} style={{ background: 'rgba(30,13,74,0.85)', border: '1px solid rgba(168,85,247,0.2)', borderRadius: 12, padding: '10px 14px', display: 'flex', alignItems: 'center', gap: 10, fontSize: '0.82rem', lineHeight: 1.5 }}>
+            <div key={i} style={{ background: 'rgba(36,26,90,0.88)', border: '1px solid rgba(168,85,247,0.2)', borderRadius: 12, padding: '10px 14px', display: 'flex', alignItems: 'center', gap: 10, fontSize: '0.82rem', lineHeight: 1.5 }}>
               <div style={{ width: 24, height: 24, borderRadius: '50%', flexShrink: 0, background: 'linear-gradient(135deg,#fbbf24,#f97316)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Nunito,sans-serif', fontWeight: 900, color: '#1a0b3d', fontSize: 11 }}>{i + 1}</div>
               {text}
             </div>
@@ -78,7 +78,7 @@ export default function ReflectPhase({ totalStars, questionsAnswered, worldsClea
         <button onClick={() => navigate('/play')} style={{ background: 'rgba(255,255,255,0.08)', color: '#fff', fontWeight: 700, fontFamily: 'Nunito,sans-serif', border: '1px solid rgba(255,255,255,0.18)', borderRadius: 12, padding: '11px 28px', cursor: 'pointer', minHeight: 44, fontSize: '0.9rem' }}>
           🔄 Play Again
         </button>
-        <button onClick={() => navigate('/')} style={{ background: 'linear-gradient(135deg,#f59e0b,#f97316)', color: '#1a0b3d', fontWeight: 800, fontFamily: 'Nunito,sans-serif', border: 'none', borderRadius: 12, padding: '11px 28px', cursor: 'pointer', minHeight: 44, fontSize: '0.9rem' }}>
+        <button onClick={() => navigate('/')} style={{ background: '#f5b800', color: '#1a0b3d', fontWeight: 800, fontFamily: 'Nunito,sans-serif', border: 'none', borderRadius: 12, padding: '11px 28px', cursor: 'pointer', minHeight: 44, fontSize: '0.9rem' }}>
           🏠 Back to Grade 2 Maths
         </button>
       </div>

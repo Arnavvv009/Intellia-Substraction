@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { STATION_A_PRESETS } from '../../data/simulateProblems.js';
+import { play } from '../../utils/audio.js';
+import { audioBreakTen, audioRemoveOne, audioNeedMoreOnes } from '../../utils/narration.js';
 
 const WORDS = ['zero','one','two','three','four','five','six','seven','eight','nine','ten',
   'eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen',
@@ -26,15 +28,28 @@ export default function StationA_BreakTen() {
   const total = tens * 10 + ones;
 
   const breakTen = () => {
-    if (tens <= 0 || breaking) return;
+    if (breaking) return;
+    if (tens <= 0) {
+      play(audioNeedMoreOnes());   // "Not enough ones! Break a ten first" — repurposed
+      return;
+    }
     setBreaking(true);
-    setTimeout(() => { setTens(t => t - 1); setOnes(o => o + 10); setBreaking(false); }, 650);
+    setTimeout(() => {
+      setTens(t => t - 1);
+      setOnes(o => o + 10);
+      setBreaking(false);
+      play(audioBreakTen());       // "Great! You broke a ten into 10 ones!"
+    }, 650);
   };
 
   const removeOne = (idx) => {
     if (ones <= 0 || removingIdx !== -1) return;
     setRemovingIdx(idx);
-    setTimeout(() => { setOnes(o => o - 1); setRemovingIdx(-1); }, 300);
+    setTimeout(() => {
+      setOnes(o => o - 1);
+      setRemovingIdx(-1);
+      play(audioRemoveOne());      // "One removed!"
+    }, 300);
   };
 
   const reset = () => {
@@ -51,7 +66,6 @@ export default function StationA_BreakTen() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10, height: '100%' }}>
-      {/* Title + hint */}
       <div>
         <p style={{ fontFamily: 'Nunito,sans-serif', fontWeight: 900, fontSize: '1rem', color: '#fbbf24', marginBottom: 3 }}>
           🧱 Break a Ten to Subtract
@@ -62,12 +76,11 @@ export default function StationA_BreakTen() {
       </div>
 
       <div style={{ background: 'rgba(251,191,36,0.09)', border: '1px solid rgba(251,191,36,0.25)', borderRadius: 10, padding: '7px 12px', fontSize: 12, color: 'rgba(255,255,255,0.85)', display: 'flex', gap: 8 }}>
-        💡 Break a ten when ones aren't enough!
+        💡 Break a ten when ones are not enough!
       </div>
 
-      {/* Value circle + columns side by side */}
       <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', flex: 1 }}>
-        {/* Left: value circle */}
+        {/* Value circle */}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, flexShrink: 0 }}>
           <div style={{ width: 80, height: 80, borderRadius: '50%', border: '3px solid #fbbf24', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
             <span style={{ fontFamily: 'Nunito,sans-serif', fontWeight: 900, fontSize: '1.8rem', color: '#fbbf24', lineHeight: 1 }}>{total}</span>
@@ -75,7 +88,6 @@ export default function StationA_BreakTen() {
           </div>
         </div>
 
-        {/* Right: Tens + Ones */}
         <div style={{ display: 'flex', gap: 16, flex: 1, justifyContent: 'center' }}>
           {/* Tens */}
           <div>
@@ -84,10 +96,8 @@ export default function StationA_BreakTen() {
               {Array.from({ length: tens }, (_, i) => (
                 <button key={i} onClick={breakTen} aria-label="Break ten-rod"
                   className={breaking && i === tens - 1 ? 'breaking' : ''}
-                  style={{ width: 32, height: 68, background: 'linear-gradient(180deg,#f97316,#f59e0b)', borderRadius: 7, cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: 2, padding: 3, alignItems: 'center', justifyContent: 'center', border: '2px solid rgba(255,255,255,0.2)', boxShadow: '0 3px 10px rgba(249,115,22,0.35)', minHeight: 44 }}>
-                  {Array.from({ length: 10 }, (_, j) => (
-                    <div key={j} style={{ width: 22, height: 4, background: 'rgba(255,255,255,0.45)', borderRadius: 1 }} />
-                  ))}
+                  style={{ width: 32, height: 68, background: 'linear-gradient(180deg,#f97316,#ffc107)', borderRadius: 7, cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: 2, padding: 3, alignItems: 'center', justifyContent: 'center', border: '2px solid rgba(255,255,255,0.2)', boxShadow: '0 3px 10px rgba(249,115,22,0.35)', minHeight: 44 }}>
+                  {Array.from({ length: 10 }, (_, j) => <div key={j} style={{ width: 22, height: 4, background: 'rgba(255,255,255,0.45)', borderRadius: 1 }} />)}
                 </button>
               ))}
               {tens === 0 && <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.35)', fontStyle: 'italic' }}>None</p>}
@@ -111,7 +121,6 @@ export default function StationA_BreakTen() {
         </div>
       </div>
 
-      {/* Controls */}
       <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexShrink: 0 }}>
         <button onClick={reset} style={{ background: 'rgba(255,255,255,0.08)', color: '#fff', fontWeight: 700, fontFamily: 'Nunito,sans-serif', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 10, padding: '8px 18px', cursor: 'pointer', minHeight: 38, fontSize: '0.85rem' }}>
           ↺ Reset

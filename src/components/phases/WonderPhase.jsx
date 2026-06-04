@@ -19,7 +19,7 @@ export default function WonderPhase({ onComplete }) {
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <div style={{
           width: 48, height: 48, borderRadius: '50%', flexShrink: 0,
-          background: 'linear-gradient(135deg,#f59e0b,#f97316)',
+          background: '#f5b800',
           display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24,
           boxShadow: '0 4px 14px rgba(249,115,22,0.4)',
         }}>🦊</div>
@@ -32,7 +32,7 @@ export default function WonderPhase({ onComplete }) {
 
       {/* Wonder card */}
       <div style={{
-        background: 'rgba(30,13,74,0.88)', border: '1px solid rgba(255,255,255,0.13)',
+        background: 'rgba(36,26,90,0.92)', border: '1px solid rgba(168,130,255,0.2)',
         borderRadius: 20, padding: '28px 32px', textAlign: 'center',
         width: '100%', maxWidth: 560,
       }}>
@@ -66,10 +66,10 @@ export default function WonderPhase({ onComplete }) {
 
       {/* CTA */}
       <button onClick={handleNext} style={{
-        background: 'linear-gradient(135deg,#f59e0b,#f97316)', color: '#1a0b3d',
+        background: '#f5b800', color: '#1a0b3d',
         fontWeight: 800, fontFamily: 'Nunito, sans-serif', border: 'none',
         borderRadius: 14, padding: '13px 40px', fontSize: '1rem', cursor: 'pointer',
-        boxShadow: '0 4px 20px rgba(249,115,22,0.42)', minHeight: 44,
+        boxShadow: '0 4px 20px rgba(245,184,0,0.40)', minHeight: 44,
       }}>
         🔍 Let's Investigate!
       </button>

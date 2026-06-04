@@ -44,7 +44,7 @@ export default function WorldCompleteScreen({ correctCount, total, stars, worldI
           <button
             onClick={onNextWorld}
             style={{
-              background: 'linear-gradient(135deg,#f59e0b,#f97316)', color: '#1a0b3d',
+              background: '#f5b800', color: '#1a0b3d',
               fontWeight: 800, fontFamily: 'Nunito,sans-serif', border: 'none',
               borderRadius: 14, padding: '14px 32px', cursor: 'pointer', minHeight: 44,
             }}
@@ -55,7 +55,7 @@ export default function WorldCompleteScreen({ correctCount, total, stars, worldI
           <button
             onClick={onReflect}
             style={{
-              background: 'linear-gradient(135deg,#f59e0b,#f97316)', color: '#1a0b3d',
+              background: '#f5b800', color: '#1a0b3d',
               fontWeight: 800, fontFamily: 'Nunito,sans-serif', border: 'none',
               borderRadius: 14, padding: '14px 32px', cursor: 'pointer', minHeight: 44,
             }}

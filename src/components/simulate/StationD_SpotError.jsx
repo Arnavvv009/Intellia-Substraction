@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { STATION_D_PROBLEMS } from '../../data/simulateProblems.js';
+import { play } from '../../utils/audio.js';
+import { audioSpotCorrect, audioSpotWrong, audioSpotUserWrong } from '../../utils/narration.js';
 
 export default function StationD_SpotError() {
   const [probIdx, setProbIdx] = useState(0);
@@ -9,7 +11,22 @@ export default function StationD_SpotError() {
   const { a, b, shown, correct } = prob;
   const userRight = answer !== null && answer === correct;
 
-  const handleAnswer = (val) => { if (answer !== null) return; setAnswer(val); };
+  const handleAnswer = (val) => {
+    if (answer !== null) return;
+    setAnswer(val);
+    const userCorrect = val === correct;
+    if (userCorrect) {
+      // User identified the problem correctly
+      if (correct) {
+        play(audioSpotCorrect());    // "That is right! The answer is correct."
+      } else {
+        play(audioSpotWrong());      // "Good catch! There is a mistake in that answer."
+      }
+    } else {
+      play(audioSpotUserWrong());    // "Not quite! Check the answer again carefully."
+    }
+  };
+
   const next = () => { setProbIdx(i => i + 1); setAnswer(null); };
 
   return (
@@ -23,26 +40,21 @@ export default function StationD_SpotError() {
         </p>
       </div>
 
-      {/* Progress */}
       <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.45)', textAlign: 'center' }}>
         Problem {(probIdx % STATION_D_PROBLEMS.length) + 1} of {STATION_D_PROBLEMS.length}
       </p>
 
-      {/* Problem card */}
       <div style={{
-        background: 'rgba(30,13,74,0.7)', border: '1px solid rgba(255,255,255,0.12)',
+        background: 'rgba(36,26,90,0.75)', border: '1px solid rgba(168,130,255,0.2)',
         borderRadius: 14, padding: '20px', textAlign: 'center', flex: 1,
         display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8,
       }}>
         <div style={{ fontFamily: 'Nunito,sans-serif', fontWeight: 900, fontSize: '2.2rem', color: '#fff' }}>
-          {a} − {b} = <span style={{
-            color: answer === null ? '#fff' : (correct ? '#4ade80' : '#f87171'),
-          }}>{shown}</span>
+          {a} − {b} = <span style={{ color: answer === null ? '#fff' : (correct ? '#4ade80' : '#f87171') }}>{shown}</span>
         </div>
         <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.55)' }}>Is this subtraction correct?</p>
       </div>
 
-      {/* Answer buttons */}
       <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexShrink: 0 }}>
         <button onClick={() => handleAnswer(true)} disabled={answer !== null}
           style={{ flex: 1, maxWidth: 160, padding: '12px 8px', borderRadius: 12, fontFamily: 'Nunito,sans-serif', fontWeight: 800, fontSize: '0.95rem', cursor: answer !== null ? 'default' : 'pointer', border: 'none', background: answer !== null && answer !== true ? 'rgba(34,197,94,0.3)' : '#22c55e', color: '#fff', minHeight: 44, opacity: answer !== null && answer !== true ? 0.45 : 1, transition: 'all .2s' }}>
@@ -54,11 +66,10 @@ export default function StationD_SpotError() {
         </button>
       </div>
 
-      {/* Result */}
       {answer !== null && (
         <div style={{ background: userRight ? 'rgba(34,197,94,0.13)' : 'rgba(239,68,68,0.13)', border: `1px solid ${userRight ? 'rgba(34,197,94,0.3)' : 'rgba(239,68,68,0.3)'}`, borderRadius: 12, padding: '10px 14px', textAlign: 'center' }}>
           <p style={{ fontFamily: 'Nunito,sans-serif', fontWeight: 800, color: userRight ? '#4ade80' : '#f87171', marginBottom: 3 }}>
-            {userRight ? "🎉 That's right!" : '❌ Not quite!'}
+            {userRight ? (correct ? "🎉 That's right! It's correct." : "🎉 Good catch! There's a mistake.") : '❌ Not quite!'}
           </p>
           <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)' }}>
             {correct ? `${a} − ${b} = ${a - b} ✓` : `Mistake! ${a} − ${b} = ${a - b}, not ${shown}.`}

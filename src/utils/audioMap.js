@@ -26,5 +26,26 @@ export const AUDIO_MAP = {
   "celebration::Amazing work today!":                                                                "/assets/audio/amazing_work_today__celebration.mp3",
   "statement::You learned that when the ones digit is too small, we break a ten into 10 ones.":     "/assets/audio/you_learned_that_when_the_ones_digit_is_too_small_we_break_a_statement.mp3",
   "statement::After borrowing, the tens digit decreases by 1 and the ones digit increases by 10.":  "/assets/audio/after_borrowing_the_tens_digit_decreases_by_1_and_the_ones_d_statement.mp3",
-  "celebration::You can always check your answer by adding the result back! Well done!":             "/assets/audio/you_can_always_check_your_answer_by_adding_the_result_back_w_celebration.mp3"
+  "celebration::You can always check your answer by adding the result back! Well done!":             "/assets/audio/you_can_always_check_your_answer_by_adding_the_result_back_w_celebration.mp3",
+
+  // ── Simulate station intros ──────────────────────────────────────────────
+  "instruction::Station A! Click a ten-rod to break it into 10 ones.":          "/assets/audio/station_a_click_a_ten_rod_to_break_it_into_10_ones__instruction.mp3",
+  "thinking::Try breaking a ten and see what happens!":                          "/assets/audio/try_breaking_a_ten_and_see_what_happens__thinking.mp3",
+  "instruction::Station B! Watch how borrowing works step by step.":             "/assets/audio/station_b_watch_how_borrowing_works_step_by_step__instruction.mp3",
+  "encouragement::Click Next Step to see the borrowing in action!":              "/assets/audio/click_next_step_to_see_the_borrowing_in_action__encouragement.mp3",
+  "instruction::Station C! Drag the slider and watch the calculation change.":   "/assets/audio/station_c_drag_the_slider_and_watch_the_calculation_change__instruction.mp3",
+  "thinking::See when borrowing is needed and when it is not!":                  "/assets/audio/see_when_borrowing_is_needed_and_when_it_is_not__thinking.mp3",
+  "instruction::Station D! Look carefully at the subtraction.":                  "/assets/audio/station_d_look_carefully_at_the_subtraction__instruction.mp3",
+  "thinking::Is the answer correct, or is there a mistake?":                     "/assets/audio/is_the_answer_correct_or_is_there_a_mistake__thinking.mp3",
+
+  // ── Simulate action feedback ─────────────────────────────────────────────
+  "celebration::Great! You broke a ten into 10 ones!":                           "/assets/audio/great_you_broke_a_ten_into_10_ones__celebration.mp3",
+  "statement::One removed!":                                                     "/assets/audio/one_removed__statement.mp3",
+  "emphasis::Not enough ones! Break a ten first.":                               "/assets/audio/not_enough_ones_break_a_ten_first__emphasis.mp3",
+  "celebration::Borrowing complete! Great work!":                                "/assets/audio/borrowing_complete_great_work__celebration.mp3",
+  "emphasis::Borrowing is needed here!":                                         "/assets/audio/borrowing_is_needed_here__emphasis.mp3",
+  "encouragement::No borrowing needed this time!":                               "/assets/audio/no_borrowing_needed_this_time__encouragement.mp3",
+  "celebration::That is right! The answer is correct.":                          "/assets/audio/that_is_right_the_answer_is_correct__celebration.mp3",
+  "encouragement::Good catch! There is a mistake in that answer.":               "/assets/audio/good_catch_there_is_a_mistake_in_that_answer__encouragement.mp3",
+  "statement::Not quite! Check the answer again carefully.":                     "/assets/audio/not_quite_check_the_answer_again_carefully__statement.mp3"
 };

@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { STATION_B_PAIRS, getBorrowMessages } from '../../data/simulateProblems.js';
+import { play } from '../../utils/audio.js';
+import { audioBorrowStep, audioBorrowDone } from '../../utils/narration.js';
 
 export default function StationB_BorrowBank() {
   const [pairIdx, setPairIdx] = useState(0);
@@ -15,9 +17,20 @@ export default function StationB_BorrowBank() {
   const msgs = getBorrowMessages(a, b);
 
   const nextStep = () => {
+    if (step >= 5) return;
     if (step === 2) { setFlying(true); setTimeout(() => setFlying(false), 700); }
-    if (step < 5) setStep(s => s + 1);
+    const nextS = step + 1;
+    setStep(nextS);
+    // Speak the message for the new step
+    if (nextS < msgs.length) {
+      play(audioBorrowStep(msgs[nextS]));
+    }
+    if (nextS === 5) {
+      // slight delay to let the step message finish first
+      setTimeout(() => play(audioBorrowDone()), 2000);
+    }
   };
+
   const reset    = () => { setStep(0); setFlying(false); };
   const nextPair = () => { setPairIdx(i => i + 1); setStep(0); setFlying(false); };
 
@@ -27,8 +40,7 @@ export default function StationB_BorrowBank() {
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       border: `2px solid ${borrowed ? '#22c55e' : hl ? 'rgba(168,85,247,0.5)' : 'rgba(255,255,255,0.14)'}`,
       background: borrowed ? 'rgba(34,197,94,0.18)' : hl ? 'rgba(168,85,247,0.22)' : 'rgba(255,255,255,0.04)',
-      fontSize: '1.7rem', fontFamily: 'Nunito,sans-serif', fontWeight: 900,
-      transition: 'all .35s',
+      fontSize: '1.7rem', fontFamily: 'Nunito,sans-serif', fontWeight: 900, transition: 'all .35s',
     }}>{val}</div>
   );
 
@@ -43,12 +55,10 @@ export default function StationB_BorrowBank() {
         </p>
       </div>
 
-      {/* Message */}
       <div style={{ background: 'rgba(251,191,36,0.09)', border: '1px solid rgba(251,191,36,0.22)', borderRadius: 10, padding: '8px 12px', fontSize: 13, color: '#fbbf24', fontFamily: 'Nunito,sans-serif', fontWeight: 700, flexShrink: 0 }}>
         {msgs[step]}
       </div>
 
-      {/* Vertical layout */}
       <div style={{ display: 'flex', justifyContent: 'center', flex: 1, alignItems: 'center' }}>
         <div>
           {/* Borrow badge */}
@@ -63,7 +73,7 @@ export default function StationB_BorrowBank() {
             <div style={{ width: 54 }} />
           </div>
 
-          {/* Minuend row */}
+          {/* Minuend */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
             <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)', width: 16, textAlign: 'right' }}>T</span>
             <Box val={step >= 3 ? borrowedTens : tensA} hl={step === 0 || step === 4} borrowed={step >= 3} />
@@ -71,7 +81,7 @@ export default function StationB_BorrowBank() {
             <Box val={step >= 3 ? borrowedOnes : onesA} hl={step >= 1 && step <= 2} borrowed={step >= 3} />
           </div>
 
-          {/* Subtrahend row */}
+          {/* Subtrahend */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
             <span style={{ fontSize: 16, color: 'rgba(255,255,255,0.5)', width: 16, textAlign: 'right' }}>−</span>
             <Box val={tensB || ''} hl={step >= 4} borrowed={false} />
@@ -79,7 +89,7 @@ export default function StationB_BorrowBank() {
             <Box val={onesB} hl={step >= 1 && step <= 2} borrowed={false} />
           </div>
 
-          {/* Result row */}
+          {/* Result */}
           {step >= 3 && (
             <>
               <div style={{ height: 2, background: 'rgba(255,255,255,0.4)', margin: '3px 0 3px 22px', borderRadius: 1, width: 126 }} />
@@ -94,15 +104,14 @@ export default function StationB_BorrowBank() {
         </div>
       </div>
 
-      {/* Controls */}
       <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexShrink: 0 }}>
         {step < 5 && (
-          <button onClick={nextStep} style={{ background: 'linear-gradient(135deg,#f59e0b,#f97316)', color: '#1a0b3d', fontWeight: 800, fontFamily: 'Nunito,sans-serif', border: 'none', borderRadius: 10, padding: '8px 18px', cursor: 'pointer', minHeight: 38, fontSize: '0.88rem' }}>
+          <button onClick={nextStep} style={{ background: '#f5b800', color: '#1a0b3d', fontWeight: 800, fontFamily: 'Nunito,sans-serif', border: 'none', borderRadius: 10, padding: '8px 18px', cursor: 'pointer', minHeight: 38, fontSize: '0.88rem' }}>
             Next Step →
           </button>
         )}
         {step === 5 && (
-          <button onClick={nextPair} style={{ background: 'linear-gradient(135deg,#f59e0b,#f97316)', color: '#1a0b3d', fontWeight: 800, fontFamily: 'Nunito,sans-serif', border: 'none', borderRadius: 10, padding: '8px 18px', cursor: 'pointer', minHeight: 38, fontSize: '0.88rem' }}>
+          <button onClick={nextPair} style={{ background: '#f5b800', color: '#1a0b3d', fontWeight: 800, fontFamily: 'Nunito,sans-serif', border: 'none', borderRadius: 10, padding: '8px 18px', cursor: 'pointer', minHeight: 38, fontSize: '0.88rem' }}>
             Try Another →
           </button>
         )}

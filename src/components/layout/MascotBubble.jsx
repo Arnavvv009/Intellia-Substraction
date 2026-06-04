@@ -10,7 +10,7 @@ export default function MascotBubble({ message, size = 'md' }) {
         aria-hidden="true"
         style={{
           width: circleSize, height: circleSize, borderRadius: '50%', flexShrink: 0,
-          background: 'linear-gradient(135deg,#f59e0b,#f97316)',
+          background: '#f5b800',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           fontSize, boxShadow: '0 4px 16px rgba(249,115,22,0.4)',
         }}

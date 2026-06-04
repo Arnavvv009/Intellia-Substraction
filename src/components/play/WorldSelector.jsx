@@ -21,7 +21,7 @@ export default function WorldSelector({ worldProgress, onSelectWorld }) {
           const locked = !wp.unlocked;
           return (
             <div key={w.id} style={{
-              background: 'rgba(30,13,74,0.88)', border: `1px solid ${locked ? 'rgba(255,255,255,0.07)' : 'rgba(255,255,255,0.13)'}`,
+              background: 'rgba(36,26,90,0.92)', border: `1px solid ${locked ? 'rgba(255,255,255,0.07)' : 'rgba(255,255,255,0.13)'}`,
               borderRadius: 16, padding: '16px 20px',
               display: 'flex', alignItems: 'center', gap: 16,
               opacity: locked ? 0.5 : 1,

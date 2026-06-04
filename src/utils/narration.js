@@ -1,9 +1,6 @@
 /**
  * Narration Scripts — Subtraction with Regrouping, Grade 2 Math
- *
- * Every string must be byte-for-byte identical to its audioMap key.
- * "Hmm\u2026 I wonder\u2026" uses Unicode ellipsis to match the pre-generated MP3.
- * All other apostrophes are straight U+0027.
+ * All strings are byte-for-byte identical to their audioMap keys.
  */
 import { say, ask, cheer, emphasize, think, celebrate, instruct } from './audio.js';
 
@@ -25,7 +22,6 @@ export function storySlide1Narration() {
     cheer("Let's write it out using Tens and Ones!"),
   ];
 }
-
 export function storySlide2Narration() {
   return [
     say('Emma looked at the Ones column: 2 ones take away 7 ones?'),
@@ -33,7 +29,6 @@ export function storySlide2Narration() {
     cheer("When ones aren't enough, we borrow a ten from next door!"),
   ];
 }
-
 export function storySlide3Narration() {
   return [
     say('Emma opened one bundle of ten marbles.'),
@@ -41,7 +36,6 @@ export function storySlide3Narration() {
     celebrate('12 minus 7 equals 5. The ones problem is solved!'),
   ];
 }
-
 export function storySlide4Narration() {
   return [
     say('Now for the tens: 4 tens minus 2 tens equals 2 tens.'),
@@ -49,7 +43,6 @@ export function storySlide4Narration() {
     celebrate("You've learned subtraction with regrouping! Time to try it yourself!"),
   ];
 }
-
 export const STORY_NARRATIONS = [
   storySlide1Narration,
   storySlide2Narration,
@@ -57,20 +50,43 @@ export const STORY_NARRATIONS = [
   storySlide4Narration,
 ];
 
-// ── Phase 3: Simulate ────────────────────────────────────────────────────────
+// ── Phase 3: Simulate — station intro narrations (play on tab open) ──────────
 export function simulateStationANarration() {
   return [
-    instruct('Click on a ten-rod to break it into 10 ones.'),
-    think('What happens when you break a ten?'),
+    instruct('Station A! Click a ten-rod to break it into 10 ones.'),
+    think('Try breaking a ten and see what happens!'),
+  ];
+}
+export function simulateStationBNarration() {
+  return [
+    instruct('Station B! Watch how borrowing works step by step.'),
+    cheer('Click Next Step to see the borrowing in action!'),
+  ];
+}
+export function simulateStationCNarration() {
+  return [
+    instruct('Station C! Drag the slider and watch the calculation change.'),
+    think('See when borrowing is needed and when it is not!'),
+  ];
+}
+export function simulateStationDNarration() {
+  return [
+    instruct('Station D! Look carefully at the subtraction.'),
+    ask('Is the answer correct, or is there a mistake?'),
   ];
 }
 
-export function simulateStationBNarration() {
-  return [
-    instruct('Watch how we borrow a ten to make subtraction possible.'),
-    cheer('The tens digit gets smaller by one, and the ones get bigger by ten!'),
-  ];
-}
+// ── Phase 3: Simulate — action audio (play when user does something) ─────────
+export function audioBreakTen()       { return [celebrate('Great! You broke a ten into 10 ones!')]; }
+export function audioRemoveOne()      { return [say('One removed!')]; }
+export function audioNeedMoreOnes()   { return [emphasize("Not enough ones! Break a ten first.")]; }
+export function audioBorrowStep(msg)  { return [instruct(msg)]; }
+export function audioBorrowDone()     { return [celebrate('Borrowing complete! Great work!')]; }
+export function audioNeedBorrow()     { return [emphasize('Borrowing is needed here!')]; }
+export function audioNoBorrow()       { return [cheer('No borrowing needed this time!')]; }
+export function audioSpotCorrect()    { return [celebrate("That's right! The answer is correct.")]; }
+export function audioSpotWrong()      { return [cheer("Good catch! There is a mistake in that answer.")]; }
+export function audioSpotUserWrong()  { return [say("Not quite! Check the answer again carefully.")]; }
 
 // ── Phase 4: Play feedback ───────────────────────────────────────────────────
 export function playCorrectNarration()   { return [celebrate('Correct!')]; }
