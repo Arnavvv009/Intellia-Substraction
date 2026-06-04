@@ -6,7 +6,7 @@ import './index.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <BrowserRouter basename="/courses/grade-2-math/subtraction-regrouping">
+    <BrowserRouter>
       <App />
     </BrowserRouter>
   </React.StrictMode>
