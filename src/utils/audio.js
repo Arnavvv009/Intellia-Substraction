@@ -19,6 +19,19 @@ export const instruct  = (text) => ({ text, style: 'instruction'   });
 // ── Internal state ───────────────────────────────────────────────────────────
 let _currentAudio = null;       // Currently playing <audio> element
 let _currentQueueId = null;     // Symbol to identify active queue
+let _isMuted = false;
+
+export function isMuted() {
+  return _isMuted;
+}
+
+export function toggleMute() {
+  _isMuted = !_isMuted;
+  if (_isMuted) {
+    stop();
+  }
+  return _isMuted;
+}
 
 /**
  * Get URL for a narration segment.
@@ -63,6 +76,7 @@ export const stopAudio = stop;
  * Returns promise that resolves when audio ends or errors.
  */
 async function playSingle(text, style, queueId) {
+  if (_isMuted) return;
   // Check if queue was cancelled before even starting
   if (_currentQueueId !== queueId) return;
 

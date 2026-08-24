@@ -22,7 +22,6 @@ const STATIONS = [
 export default function SimulatePhase({ onComplete }) {
   const [active, setActive] = useState('A');
   const navigate = useNavigate();
-  const isFirstMount = useRef(true);
 
   // Play station intro narration when tab changes
   useEffect(() => {
@@ -50,25 +49,25 @@ export default function SimulatePhase({ onComplete }) {
       className="phase-enter"
       style={{
         display: 'flex', flexDirection: 'column',
-        height: 'calc(100vh - 58px)',
-        padding: '10px 20px 12px',
-        maxWidth: 720, margin: '0 auto', width: '100%',
-        gap: 8, position: 'relative', zIndex: 1,
+        height: 'calc(100vh - 75px)',
+        padding: '12px 20px 16px',
+        maxWidth: 780, margin: '0 auto', width: '100%',
+        gap: 10, position: 'relative', zIndex: 1,
         overflow: 'hidden',
       }}
     >
       {/* Header */}
       <div style={{ textAlign: 'center', flexShrink: 0 }}>
-        <p style={{ color: '#fbbf24', fontFamily: 'Nunito,sans-serif', fontWeight: 800, fontSize: '1rem', lineHeight: 1.2 }}>
+        <p style={{ color: '#fbbf24', fontFamily: 'Nunito,sans-serif', fontWeight: 900, fontSize: '1.25rem', lineHeight: 1.2 }}>
           ✏️ Simulate
         </p>
-        <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: 12 }}>
+        <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: 14, fontFamily: 'Nunito,sans-serif', fontWeight: 600 }}>
           Explore and discover — no wrong answers!
         </p>
       </div>
 
       {/* Station tabs */}
-      <div role="tablist" aria-label="Simulation stations" style={{ display: 'flex', gap: 8, flexShrink: 0, flexWrap: 'wrap' }}>
+      <div role="tablist" aria-label="Simulation stations" style={{ display: 'flex', gap: 10, flexShrink: 0, flexWrap: 'wrap', justifyContent: 'center' }}>
         {STATIONS.map(s => {
           const isActive = active === s.id;
           return (
@@ -78,24 +77,24 @@ export default function SimulatePhase({ onComplete }) {
               aria-selected={isActive}
               onClick={() => handleSwitchStation(s.id)}
               style={{
-                display: 'flex', alignItems: 'center', gap: 7,
-                padding: '7px 14px 7px 8px', borderRadius: 12,
-                fontFamily: 'Nunito,sans-serif', fontWeight: 700, fontSize: 13,
-                cursor: 'pointer', transition: 'all .18s', minHeight: 40,
-                border: isActive ? 'none' : '1px solid rgba(255,255,255,0.14)',
-                background: isActive ? '#f5b800' : 'rgba(255,255,255,0.06)',
-                color: isActive ? '#1a0b3d' : 'rgba(255,255,255,0.7)',
-                boxShadow: isActive ? '0 3px 12px rgba(249,115,22,0.35)' : 'none',
+                display: 'flex', alignItems: 'center', gap: 8,
+                padding: '9px 18px 9px 10px', borderRadius: 14,
+                fontFamily: 'Nunito,sans-serif', fontWeight: 800, fontSize: 14,
+                cursor: 'pointer', transition: 'all .18s', minHeight: 44,
+                border: isActive ? 'none' : '1px solid rgba(255,255,255,0.18)',
+                background: isActive ? '#f5b800' : 'rgba(255,255,255,0.08)',
+                color: isActive ? '#1a0b3d' : 'rgba(255,255,255,0.85)',
+                boxShadow: isActive ? '0 4px 16px rgba(245,184,0,0.4)' : 'none',
               }}
             >
               <span style={{
-                width: 22, height: 22, borderRadius: 6,
+                width: 26, height: 26, borderRadius: 8,
                 background: isActive ? 'rgba(26,11,61,0.3)' : s.color,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontFamily: 'Nunito,sans-serif', fontWeight: 900, fontSize: 12,
+                fontFamily: 'Nunito,sans-serif', fontWeight: 900, fontSize: 13,
                 color: isActive ? '#1a0b3d' : '#fff', flexShrink: 0,
               }}>{s.letter}</span>
-              {s.icon} {s.label}
+              <span style={{ fontSize: 16 }}>{s.icon}</span> {s.label}
             </button>
           );
         })}
@@ -106,9 +105,10 @@ export default function SimulatePhase({ onComplete }) {
         role="tabpanel"
         style={{
           background: 'rgba(36,26,90,0.92)',
-          border: '1px solid rgba(168,130,255,0.2)',
-          borderRadius: 18, padding: '16px 18px',
+          border: '1px solid rgba(168,130,255,0.25)',
+          borderRadius: 22, padding: '20px 24px',
           flex: 1, overflowY: 'auto', overflowX: 'hidden', minHeight: 0,
+          boxShadow: '0 8px 30px rgba(0,0,0,0.3)',
         }}
       >
         {active === 'A' && <StationA_BreakTen />}
@@ -121,7 +121,7 @@ export default function SimulatePhase({ onComplete }) {
       <div style={{
         display: 'flex', alignItems: 'center',
         justifyContent: isLastStation ? 'space-between' : 'flex-end',
-        flexShrink: 0, gap: 8,
+        flexShrink: 0, gap: 10, paddingTop: 4,
       }}>
         {active !== 'A' && (
           <button
@@ -130,15 +130,15 @@ export default function SimulatePhase({ onComplete }) {
               if (idx > 0) handleSwitchStation(STATIONS[idx - 1].id);
             }}
             style={{
-              background: 'rgba(255,255,255,0.08)', color: '#fff',
-              fontWeight: 700, fontFamily: 'Nunito,sans-serif',
-              border: '1px solid rgba(255,255,255,0.18)', borderRadius: 12,
-              padding: '9px 20px', cursor: 'pointer', minHeight: 40, fontSize: '0.88rem',
+              background: 'rgba(255,255,255,0.1)', color: '#fff',
+              fontWeight: 800, fontFamily: 'Nunito,sans-serif',
+              border: '1px solid rgba(255,255,255,0.22)', borderRadius: 14,
+              padding: '11px 24px', cursor: 'pointer', minHeight: 46, fontSize: '0.98rem',
             }}
           >← Previous Station</button>
         )}
 
-        <div style={{ display: 'flex', gap: 8, marginLeft: active === 'A' ? 'auto' : 0 }}>
+        <div style={{ display: 'flex', gap: 10, marginLeft: active === 'A' ? 'auto' : 0 }}>
           {!isLastStation && (
             <button
               onClick={() => {
@@ -146,10 +146,10 @@ export default function SimulatePhase({ onComplete }) {
                 if (idx < STATIONS.length - 1) handleSwitchStation(STATIONS[idx + 1].id);
               }}
               style={{
-                background: 'rgba(255,255,255,0.08)', color: '#fff',
-                fontWeight: 700, fontFamily: 'Nunito,sans-serif',
-                border: '1px solid rgba(255,255,255,0.18)', borderRadius: 12,
-                padding: '9px 20px', cursor: 'pointer', minHeight: 40, fontSize: '0.88rem',
+                background: 'rgba(255,255,255,0.1)', color: '#fff',
+                fontWeight: 800, fontFamily: 'Nunito,sans-serif',
+                border: '1px solid rgba(255,255,255,0.22)', borderRadius: 14,
+                padding: '11px 24px', cursor: 'pointer', minHeight: 46, fontSize: '0.98rem',
               }}
             >Next Station →</button>
           )}
@@ -158,11 +158,11 @@ export default function SimulatePhase({ onComplete }) {
               onClick={handlePlay}
               style={{
                 background: '#f5b800', color: '#1a0b3d',
-                fontWeight: 800, fontFamily: 'Nunito,sans-serif', border: 'none',
-                borderRadius: 12, padding: '10px 28px', cursor: 'pointer',
-                boxShadow: '0 4px 18px rgba(249,115,22,0.4)', minHeight: 40, fontSize: '0.95rem',
+                fontWeight: 900, fontFamily: 'Nunito,sans-serif', border: 'none',
+                borderRadius: 14, padding: '12px 32px', cursor: 'pointer',
+                boxShadow: '0 4px 20px rgba(245,184,0,0.45)', minHeight: 46, fontSize: '1.05rem',
               }}
-            >🎮 Start Playing! →</button>
+            >🎮 Start Practice! →</button>
           )}
         </div>
       </div>

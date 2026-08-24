@@ -30,7 +30,7 @@ export default function StationA_BreakTen() {
   const breakTen = () => {
     if (breaking) return;
     if (tens <= 0) {
-      play(audioNeedMoreOnes());   // "Not enough ones! Break a ten first" — repurposed
+      play(audioNeedMoreOnes());
       return;
     }
     setBreaking(true);
@@ -38,7 +38,7 @@ export default function StationA_BreakTen() {
       setTens(t => t - 1);
       setOnes(o => o + 10);
       setBreaking(false);
-      play(audioBreakTen());       // "Great! You broke a ten into 10 ones!"
+      play(audioBreakTen());
     }, 650);
   };
 
@@ -48,7 +48,7 @@ export default function StationA_BreakTen() {
     setTimeout(() => {
       setOnes(o => o - 1);
       setRemovingIdx(-1);
-      play(audioRemoveOne());      // "One removed!"
+      play(audioRemoveOne());
     }, 300);
   };
 
@@ -65,67 +65,67 @@ export default function StationA_BreakTen() {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 10, height: '100%' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 14, height: '100%' }}>
       <div>
-        <p style={{ fontFamily: 'Nunito,sans-serif', fontWeight: 900, fontSize: '1rem', color: '#fbbf24', marginBottom: 3 }}>
+        <p style={{ fontFamily: 'Nunito,sans-serif', fontWeight: 900, fontSize: '1.25rem', color: '#fbbf24', marginBottom: 4 }}>
           🧱 Break a Ten to Subtract
         </p>
-        <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)' }}>
+        <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.75)', fontFamily: 'Nunito,sans-serif', fontWeight: 600 }}>
           Click a ten-rod to break it into 10 ones. Then click ones to remove them!
         </p>
       </div>
 
-      <div style={{ background: 'rgba(251,191,36,0.09)', border: '1px solid rgba(251,191,36,0.25)', borderRadius: 10, padding: '7px 12px', fontSize: 12, color: 'rgba(255,255,255,0.85)', display: 'flex', gap: 8 }}>
+      <div style={{ background: 'rgba(251,191,36,0.12)', border: '1px solid rgba(251,191,36,0.3)', borderRadius: 12, padding: '10px 16px', fontSize: 14, color: '#fbbf24', fontFamily: 'Nunito,sans-serif', fontWeight: 800, display: 'flex', gap: 10 }}>
         💡 Break a ten when ones are not enough!
       </div>
 
-      <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', flex: 1 }}>
+      <div style={{ display: 'flex', gap: 20, alignItems: 'center', flex: 1 }}>
         {/* Value circle */}
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, flexShrink: 0 }}>
-          <div style={{ width: 80, height: 80, borderRadius: '50%', border: '3px solid #fbbf24', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-            <span style={{ fontFamily: 'Nunito,sans-serif', fontWeight: 900, fontSize: '1.8rem', color: '#fbbf24', lineHeight: 1 }}>{total}</span>
-            <span style={{ fontSize: 9, color: 'rgba(255,255,255,0.6)', textAlign: 'center', marginTop: 1 }}>{WORDS[total]}</span>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+          <div style={{ width: 96, height: 96, borderRadius: '50%', border: '4px solid #fbbf24', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'rgba(251,191,36,0.1)' }}>
+            <span style={{ fontFamily: 'Nunito,sans-serif', fontWeight: 900, fontSize: '2.2rem', color: '#fbbf24', lineHeight: 1 }}>{total}</span>
+            <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.75)', textAlign: 'center', marginTop: 2, fontFamily: 'Nunito,sans-serif', fontWeight: 700 }}>{WORDS[total]}</span>
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: 16, flex: 1, justifyContent: 'center' }}>
+        <div style={{ display: 'flex', gap: 20, flex: 1, justifyContent: 'center', alignItems: 'flex-start' }}>
           {/* Tens */}
           <div>
-            <p style={{ textAlign: 'center', fontSize: 11, color: 'rgba(255,255,255,0.65)', marginBottom: 6, fontFamily: 'Nunito,sans-serif', fontWeight: 800 }}>TENS</p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center', maxWidth: 160 }}>
+            <p style={{ textAlign: 'center', fontSize: 13, color: '#fbbf24', marginBottom: 8, fontFamily: 'Nunito,sans-serif', fontWeight: 900 }}>TENS ({tens})</p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', maxWidth: 180 }}>
               {Array.from({ length: tens }, (_, i) => (
                 <button key={i} onClick={breakTen} aria-label="Break ten-rod"
                   className={breaking && i === tens - 1 ? 'breaking' : ''}
-                  style={{ width: 32, height: 68, background: 'linear-gradient(180deg,#f97316,#ffc107)', borderRadius: 7, cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: 2, padding: 3, alignItems: 'center', justifyContent: 'center', border: '2px solid rgba(255,255,255,0.2)', boxShadow: '0 3px 10px rgba(249,115,22,0.35)', minHeight: 44 }}>
-                  {Array.from({ length: 10 }, (_, j) => <div key={j} style={{ width: 22, height: 4, background: 'rgba(255,255,255,0.45)', borderRadius: 1 }} />)}
+                  style={{ width: 36, height: 76, background: 'linear-gradient(180deg,#f97316,#ffc107)', borderRadius: 8, cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: 3, padding: 4, alignItems: 'center', justifyContent: 'center', border: '2px solid rgba(255,255,255,0.3)', boxShadow: '0 4px 12px rgba(249,115,22,0.4)', minHeight: 50 }}>
+                  {Array.from({ length: 10 }, (_, j) => <div key={j} style={{ width: 24, height: 4, background: 'rgba(255,255,255,0.6)', borderRadius: 1 }} />)}
                 </button>
               ))}
-              {tens === 0 && <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.35)', fontStyle: 'italic' }}>None</p>}
+              {tens === 0 && <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.4)', fontStyle: 'italic', fontFamily: 'Nunito,sans-serif' }}>None left</p>}
             </div>
           </div>
 
           {/* Ones */}
           <div>
-            <p style={{ textAlign: 'center', fontSize: 11, color: 'rgba(255,255,255,0.65)', marginBottom: 6, fontFamily: 'Nunito,sans-serif', fontWeight: 800 }}>ONES ({ones})</p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, justifyContent: 'center', maxWidth: 200 }}>
+            <p style={{ textAlign: 'center', fontSize: 13, color: '#4ade80', marginBottom: 8, fontFamily: 'Nunito,sans-serif', fontWeight: 900 }}>ONES ({ones})</p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, justifyContent: 'center', maxWidth: 220 }}>
               {Array.from({ length: ones }, (_, i) => (
                 <button key={i} onClick={() => removeOne(i)} aria-label="Remove one"
                   className={removingIdx === i ? 'removing' : ''}
-                  style={{ width: 36, height: 36, borderRadius: 8, background: '#fbbf24', border: '2px solid rgba(255,255,255,0.3)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Nunito,sans-serif', fontWeight: 900, fontSize: 14, color: '#1a0b3d' }}>
+                  style={{ width: 40, height: 40, borderRadius: 10, background: '#fbbf24', border: '2px solid rgba(255,255,255,0.4)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Nunito,sans-serif', fontWeight: 900, fontSize: 16, color: '#1a0b3d', boxShadow: '0 2px 8px rgba(0,0,0,0.2)' }}>
                   1
                 </button>
               ))}
-              {ones === 0 && <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.35)', fontStyle: 'italic' }}>None</p>}
+              {ones === 0 && <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.4)', fontStyle: 'italic', fontFamily: 'Nunito,sans-serif' }}>None left</p>}
             </div>
           </div>
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexShrink: 0 }}>
-        <button onClick={reset} style={{ background: 'rgba(255,255,255,0.08)', color: '#fff', fontWeight: 700, fontFamily: 'Nunito,sans-serif', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 10, padding: '8px 18px', cursor: 'pointer', minHeight: 38, fontSize: '0.85rem' }}>
+      <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexShrink: 0 }}>
+        <button onClick={reset} style={{ background: 'rgba(255,255,255,0.1)', color: '#fff', fontWeight: 800, fontFamily: 'Nunito,sans-serif', border: '1px solid rgba(255,255,255,0.22)', borderRadius: 12, padding: '10px 22px', cursor: 'pointer', minHeight: 44, fontSize: '0.95rem' }}>
           ↺ Reset
         </button>
-        <button onClick={nextPreset} style={{ background: 'rgba(255,255,255,0.08)', color: '#fff', fontWeight: 700, fontFamily: 'Nunito,sans-serif', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 10, padding: '8px 18px', cursor: 'pointer', minHeight: 38, fontSize: '0.85rem' }}>
+        <button onClick={nextPreset} style={{ background: 'rgba(255,255,255,0.1)', color: '#fff', fontWeight: 800, fontFamily: 'Nunito,sans-serif', border: '1px solid rgba(255,255,255,0.22)', borderRadius: 12, padding: '10px 22px', cursor: 'pointer', minHeight: 44, fontSize: '0.95rem' }}>
           Next Number →
         </button>
       </div>

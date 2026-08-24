@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-
 import ParticleBackground from './components/shared/ParticleBackground.jsx';
 import TopStepper         from './components/layout/TopStepper.jsx';
 import HomeButton         from './components/layout/HomeButton.jsx';
+import AudioButton        from './components/shared/AudioButton.jsx';
 import { INITIAL_WORLD_PROGRESS } from './data/worldConfig.js';
 
 const IntroScreen   = lazy(() => import('./components/phases/IntroScreen.jsx'));
@@ -116,14 +117,19 @@ export default function App() {
     <div className="app-shell">
       <ParticleBackground />
 
-      {/* Fixed header: stepper + home */}
+      {/* Fixed header: stepper + home + mute */}
       {!isIntro && (
-        <div style={{ position: 'relative', zIndex: 20, flexShrink: 0 }}>
+        <div style={{
+          position: 'relative', zIndex: 20, flexShrink: 0,
+          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
+          marginTop: 10, width: '100%', padding: '0 16px',
+        }}>
           <HomeButton onHome={handleHome} />
           <TopStepper
             currentPhase={appState.currentPhase}
             completedPhases={appState.completedPhases}
           />
+          <AudioButton />
         </div>
       )}
 

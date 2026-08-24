@@ -21,12 +21,10 @@ export default function StationB_BorrowBank() {
     if (step === 2) { setFlying(true); setTimeout(() => setFlying(false), 700); }
     const nextS = step + 1;
     setStep(nextS);
-    // Speak the message for the new step
     if (nextS < msgs.length) {
       play(audioBorrowStep(msgs[nextS]));
     }
     if (nextS === 5) {
-      // slight delay to let the step message finish first
       setTimeout(() => play(audioBorrowDone()), 2000);
     }
   };
@@ -36,67 +34,67 @@ export default function StationB_BorrowBank() {
 
   const Box = ({ val, hl, borrowed }) => (
     <div style={{
-      width: 54, height: 54, borderRadius: 10,
+      width: 62, height: 62, borderRadius: 12,
       display: 'flex', alignItems: 'center', justifyContent: 'center',
-      border: `2px solid ${borrowed ? '#22c55e' : hl ? 'rgba(168,85,247,0.5)' : 'rgba(255,255,255,0.14)'}`,
-      background: borrowed ? 'rgba(34,197,94,0.18)' : hl ? 'rgba(168,85,247,0.22)' : 'rgba(255,255,255,0.04)',
-      fontSize: '1.7rem', fontFamily: 'Nunito,sans-serif', fontWeight: 900, transition: 'all .35s',
+      border: `2px dashed ${borrowed ? '#4ade80' : hl ? 'rgba(168,85,247,0.7)' : 'rgba(255,255,255,0.2)'}`,
+      background: borrowed ? 'rgba(34,197,94,0.22)' : hl ? 'rgba(168,85,247,0.28)' : 'rgba(255,255,255,0.06)',
+      fontSize: '2rem', fontFamily: 'Nunito,sans-serif', fontWeight: 900, transition: 'all .35s', color: '#fff',
     }}>{val}</div>
   );
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 10, height: '100%' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 14, height: '100%' }}>
       <div>
-        <p style={{ fontFamily: 'Nunito,sans-serif', fontWeight: 900, fontSize: '1rem', color: '#fbbf24', marginBottom: 3 }}>
+        <p style={{ fontFamily: 'Nunito,sans-serif', fontWeight: 900, fontSize: '1.25rem', color: '#fbbf24', marginBottom: 4 }}>
           🏦 Borrow from the Tens!
         </p>
-        <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)' }}>
+        <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.75)', fontFamily: 'Nunito,sans-serif', fontWeight: 600 }}>
           Watch step-by-step how borrowing works.
         </p>
       </div>
 
-      <div style={{ background: 'rgba(251,191,36,0.09)', border: '1px solid rgba(251,191,36,0.22)', borderRadius: 10, padding: '8px 12px', fontSize: 13, color: '#fbbf24', fontFamily: 'Nunito,sans-serif', fontWeight: 700, flexShrink: 0 }}>
+      <div style={{ background: 'rgba(251,191,36,0.12)', border: '1px solid rgba(251,191,36,0.3)', borderRadius: 14, padding: '12px 18px', fontSize: 15, color: '#fbbf24', fontFamily: 'Nunito,sans-serif', fontWeight: 800, flexShrink: 0 }}>
         {msgs[step]}
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'center', flex: 1, alignItems: 'center' }}>
         <div>
           {/* Borrow badge */}
-          <div style={{ height: 34, display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 8, marginBottom: 2 }}>
-            <div style={{ width: 54 }} />
+          <div style={{ height: 38, display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 10, marginBottom: 4 }}>
+            <div style={{ width: 62 }} />
             {step >= 2 ? (
               <div className={flying ? 'borrow-fly' : ''}
-                style={{ width: 28, height: 28, background: 'rgba(168,85,247,0.3)', border: '2px solid rgba(168,85,247,0.5)', borderRadius: 7, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Nunito,sans-serif', fontWeight: 900, fontSize: '1rem', color: '#d8b4fe' }}>
+                style={{ width: 34, height: 34, background: 'rgba(168,85,247,0.35)', border: '2px solid rgba(168,85,247,0.6)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Nunito,sans-serif', fontWeight: 900, fontSize: '1.15rem', color: '#d8b4fe' }}>
                 1
               </div>
-            ) : <div style={{ width: 28 }} />}
-            <div style={{ width: 54 }} />
+            ) : <div style={{ width: 34 }} />}
+            <div style={{ width: 62 }} />
           </div>
 
           {/* Minuend */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-            <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)', width: 16, textAlign: 'right' }}>T</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+            <span style={{ fontSize: 13, color: '#fbbf24', width: 20, textAlign: 'right', fontFamily: 'Nunito,sans-serif', fontWeight: 900 }}>T</span>
             <Box val={step >= 3 ? borrowedTens : tensA} hl={step === 0 || step === 4} borrowed={step >= 3} />
-            <div style={{ width: 8 }} />
+            <div style={{ width: 10 }} />
             <Box val={step >= 3 ? borrowedOnes : onesA} hl={step >= 1 && step <= 2} borrowed={step >= 3} />
           </div>
 
           {/* Subtrahend */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-            <span style={{ fontSize: 16, color: 'rgba(255,255,255,0.5)', width: 16, textAlign: 'right' }}>−</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+            <span style={{ fontSize: 20, color: 'rgba(255,255,255,0.7)', width: 20, textAlign: 'right', fontFamily: 'Nunito,sans-serif', fontWeight: 900 }}>−</span>
             <Box val={tensB || ''} hl={step >= 4} borrowed={false} />
-            <div style={{ width: 8 }} />
+            <div style={{ width: 10 }} />
             <Box val={onesB} hl={step >= 1 && step <= 2} borrowed={false} />
           </div>
 
           {/* Result */}
           {step >= 3 && (
             <>
-              <div style={{ height: 2, background: 'rgba(255,255,255,0.4)', margin: '3px 0 3px 22px', borderRadius: 1, width: 126 }} />
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <div style={{ width: 16 }} />
+              <div style={{ height: 3, background: 'rgba(255,255,255,0.5)', margin: '4px 0 4px 28px', borderRadius: 2, width: 144 }} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <div style={{ width: 20 }} />
                 <Box val={step >= 5 ? borrowedTens - tensB : ''} hl={false} borrowed={step >= 5} />
-                <div style={{ width: 8 }} />
+                <div style={{ width: 10 }} />
                 <Box val={borrowedOnes - onesB} hl={false} borrowed />
               </div>
             </>
@@ -104,18 +102,18 @@ export default function StationB_BorrowBank() {
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexShrink: 0 }}>
+      <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexShrink: 0 }}>
         {step < 5 && (
-          <button onClick={nextStep} style={{ background: '#f5b800', color: '#1a0b3d', fontWeight: 800, fontFamily: 'Nunito,sans-serif', border: 'none', borderRadius: 10, padding: '8px 18px', cursor: 'pointer', minHeight: 38, fontSize: '0.88rem' }}>
+          <button onClick={nextStep} style={{ background: '#f5b800', color: '#1a0b3d', fontWeight: 900, fontFamily: 'Nunito,sans-serif', border: 'none', borderRadius: 12, padding: '10px 24px', cursor: 'pointer', minHeight: 44, fontSize: '0.98rem' }}>
             Next Step →
           </button>
         )}
         {step === 5 && (
-          <button onClick={nextPair} style={{ background: '#f5b800', color: '#1a0b3d', fontWeight: 800, fontFamily: 'Nunito,sans-serif', border: 'none', borderRadius: 10, padding: '8px 18px', cursor: 'pointer', minHeight: 38, fontSize: '0.88rem' }}>
+          <button onClick={nextPair} style={{ background: '#f5b800', color: '#1a0b3d', fontWeight: 900, fontFamily: 'Nunito,sans-serif', border: 'none', borderRadius: 12, padding: '10px 24px', cursor: 'pointer', minHeight: 44, fontSize: '0.98rem' }}>
             Try Another →
           </button>
         )}
-        <button onClick={reset} style={{ background: 'rgba(255,255,255,0.08)', color: '#fff', fontWeight: 700, fontFamily: 'Nunito,sans-serif', border: '1px solid rgba(255,255,255,0.18)', borderRadius: 10, padding: '8px 18px', cursor: 'pointer', minHeight: 38, fontSize: '0.85rem' }}>
+        <button onClick={reset} style={{ background: 'rgba(255,255,255,0.1)', color: '#fff', fontWeight: 800, fontFamily: 'Nunito,sans-serif', border: '1px solid rgba(255,255,255,0.22)', borderRadius: 12, padding: '10px 22px', cursor: 'pointer', minHeight: 44, fontSize: '0.95rem' }}>
           ↺ Reset
         </button>
       </div>
